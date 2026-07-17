@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>jQuery JSON Editor — demo</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="../json_editor.js"></script>
+<link rel="stylesheet" href="../json_editor.css">
+
+<style>
+  /* deliberately hostile page CSS to prove the editor is isolated */
+  body{font-family:Arial,Helvetica,sans-serif;margin:0;background:#f5f6f8;color:#222}
+  .wrap{max-width:1100px;margin:0 auto;padding:32px 20px}
+  h1{margin:0 0 4px;font-size:26px}
+  .sub{color:#666;margin:0 0 24px}
+  .btn{background:red;color:white} /* Bootstrap-style collision test — must NOT affect the editor */
+  li{list-style:square}
+  .actions{margin-top:16px}
+  .actions button{padding:8px 16px;margin-right:8px;border:1px solid #bbb;border-radius:5px;background:#fff;cursor:pointer}
+  .actions button:hover{background:#eee}
+  pre{background:#fff;border:1px solid #ddd;border-radius:6px;padding:12px;max-height:220px;overflow:auto;font-size:13px}
+  form{margin-top:24px;padding:16px;background:#fff;border:1px solid #ddd;border-radius:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>jQuery JSON Editor</h1>
+  <p class="sub">Two synced panes — raw text and an editable tree. Namespaced CSS, form-friendly, no build step.</p>
+
+  <div id="json_editor"></div>
+
+  <div class="actions">
+    <button type="button" onclick="readBack()">ed.get()</button>
+    <button type="button" onclick="loadOther()">ed.set(otherJson)</button>
+    <button type="button" onclick="checkValid()">ed.validate()</button>
+  </div>
+  <pre id="out">// output appears here</pre>
+
+  <form id="demoForm" onsubmit="return false;">
+    <p><strong>Form submit guard demo</strong> — break the JSON in the raw pane, then click Save:</p>
+    <button type="submit">Save</button>
+    <span id="formMsg"></span>
+  </form>
+
+</div>
+
+<script>
+$('#json_editor').initJsonEditor({
+  "app": "json-editor",
+  "version": 1.2,
+  "active": true,
+  "tags": ["viewer", "editor", "jquery"],
+  "config": {
+    "theme": "dark",
+    "autosave": null,
+    "limits": { "maxDepth": 32, "maxSizeKB": 5120 }
+  }
+}, 'json_body', 'Json Editor');
+
+function ed(){ return $('#json_editor').data('jsonEditor'); }
+
+function readBack(){
+  var e = ed();
+  $('#out').text(e.isValid() ? JSON.stringify(e.get(), null, 2) : '// current content is not valid JSON');
+}
+
+function loadOther(){
+  ed().set({
+    "player": { "id": 88123, "balance": 152.40, "currency": "EUR" },
+    "missions": [
+      { "code": "SPIN_50", "progress": 32, "done": false },
+      { "code": "DEPOSIT_1", "progress": 1, "done": true }
+    ]
+  });
+  $('#out').text('// loaded new document via ed.set()');
+}
+
+function checkValid(){
+  $('#out').text('ed.validate() -> ' + ed().validate());
+}
+
+$('#demoForm').on('submit', function(){
+  if (!ed().validate()){
+    $('#formMsg').css('color', '#c0392b').text(' ✗ blocked — JSON is invalid');
+  } else {
+    $('#formMsg').css('color', '#27ae60').text(' ✓ valid — would submit (textarea name="json_body")');
+  }
+});
+</script>
+</body>
+</html>

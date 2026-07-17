@@ -1,0 +1,105 @@
+/* ============ JSON EDITOR — all rules scoped under .jse-root ============ */
+.jse-root{
+    --jse-bg:#1b1e26;
+    --jse-panel:#22262f;
+    --jse-panel2:#262b35;
+    --jse-border:#333947;
+    --jse-text:#d7dce5;
+    --jse-muted:#8b93a3;
+    --jse-accent:#5aa9e6;
+    --jse-key:#9cdcfe;
+    --jse-string:#ce9178;
+    --jse-number:#b5cea8;
+    --jse-boolean:#569cd6;
+    --jse-null:#808694;
+    --jse-error:#e06c75;
+    --jse-ok:#98c379;
+    --jse-mono:ui-monospace,'SF Mono','Cascadia Code',Consolas,'Liberation Mono',monospace;
+    --jse-sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+
+    all:initial; /* isolate from inherited page styles */
+    display:flex;
+    flex-direction:column;
+    background:var(--jse-bg);
+    color:var(--jse-text);
+    font-family:var(--jse-sans);
+    font-size:14px;
+    line-height:1.4;
+    border:1px solid var(--jse-border);
+    border-radius:8px;
+    overflow:hidden;
+    height:600px;           /* override from your page as needed */
+    box-sizing:border-box;
+}
+.jse-root *, .jse-root *::before, .jse-root *::after{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:inherit;
+}
+
+/* ---------- toolbar ---------- */
+.jse-toolbar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--jse-panel);border-bottom:1px solid var(--jse-border);flex-wrap:wrap}
+.jse-title{font-size:14px;font-weight:600;margin-right:8px;letter-spacing:.3px;color:var(--jse-text)}
+.jse-title b{color:var(--jse-accent);font-weight:600}
+.jse-btn{background:var(--jse-panel2);border:1px solid var(--jse-border);color:var(--jse-text);padding:5px 12px;border-radius:5px;font-size:12.5px;cursor:pointer;font-family:var(--jse-sans);transition:background .12s,border-color .12s;line-height:1.4}
+.jse-btn:hover{background:#2e3441;border-color:#465066}
+.jse-btn:focus-visible{outline:2px solid var(--jse-accent);outline-offset:1px}
+.jse-btn--primary{background:#2b4a66;border-color:#3c6a94}
+.jse-btn--primary:hover{background:#345a7d}
+.jse-sep{width:1px;height:20px;background:var(--jse-border);margin:0 2px}
+.jse-status{margin-left:auto;font-size:12px;font-family:var(--jse-mono);white-space:nowrap}
+.jse-status--ok{color:var(--jse-ok)}
+.jse-status--err{color:var(--jse-error)}
+
+/* ---------- layout ---------- */
+.jse-main{flex:1;display:flex;min-height:0}
+.jse-pane{flex:1;display:flex;flex-direction:column;min-width:0}
+.jse-pane + .jse-pane{border-left:1px solid var(--jse-border)}
+.jse-pane-head{padding:6px 12px;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--jse-muted);background:var(--jse-panel);border-bottom:1px solid var(--jse-border);display:flex;align-items:center;gap:8px}
+.jse-pane-head .jse-hint{text-transform:none;letter-spacing:0;margin-left:auto;font-size:11px}
+
+.jse-raw{flex:1;width:100%;background:var(--jse-bg);color:var(--jse-text);border:none;resize:none;padding:12px;font-family:var(--jse-mono);font-size:13px;line-height:1.55;tab-size:2}
+.jse-raw:focus{outline:none}
+
+.jse-tree{flex:1;overflow:auto;padding:10px 14px;font-family:var(--jse-mono);font-size:13px;line-height:1.7}
+
+/* ---------- tree ---------- */
+.jse-tree ul.jse-node{list-style:none;padding-left:18px;border-left:1px dotted var(--jse-border);margin:0}
+.jse-tree > ul.jse-node{padding-left:0;border-left:none}
+.jse-tree li{white-space:nowrap;list-style:none}
+.jse-toggle{display:inline-block;width:14px;color:var(--jse-muted);cursor:pointer;user-select:none;text-align:center}
+.jse-toggle:hover{color:var(--jse-text)}
+.jse-toggle--leaf{cursor:default;visibility:hidden}
+.jse-key{color:var(--jse-key);cursor:pointer;border-radius:3px;padding:0 2px}
+.jse-key:hover{background:#2e3441}
+.jse-idx{color:var(--jse-muted)}
+.jse-val{cursor:pointer;border-radius:3px;padding:0 2px}
+.jse-val:hover{background:#2e3441}
+.jse-val--string{color:var(--jse-string)}
+.jse-val--number{color:var(--jse-number)}
+.jse-val--boolean{color:var(--jse-boolean)}
+.jse-val--null{color:var(--jse-null);font-style:italic}
+.jse-punct{color:var(--jse-muted)}
+.jse-count{color:var(--jse-muted);font-size:11px;margin-left:6px}
+.jse-collapsed > ul.jse-node{display:none}
+.jse-rowtools{visibility:hidden;margin-left:8px}
+.jse-tree li > .jse-row:hover .jse-rowtools{visibility:visible}
+.jse-row{display:inline}
+.jse-mini{border:none;background:none;color:var(--jse-muted);cursor:pointer;font-size:11px;padding:0 3px;border-radius:3px;font-family:var(--jse-mono)}
+.jse-mini:hover{color:var(--jse-text);background:#2e3441}
+.jse-mini--del:hover{color:var(--jse-error)}
+.jse-hl{background:#4b3f1d;border-radius:3px}
+.jse-edit{background:#11141a;border:1px solid var(--jse-accent);color:var(--jse-text);font-family:var(--jse-mono);font-size:13px;padding:1px 4px;border-radius:3px;min-width:60px}
+.jse-edit:focus{outline:none}
+select.jse-edit{font-size:12px;padding:1px 2px}
+
+.jse-empty{color:var(--jse-muted);padding:20px;font-family:var(--jse-sans);font-size:13px}
+
+.jse-footer{padding:5px 12px;background:var(--jse-panel);border-top:1px solid var(--jse-border);font-size:11.5px;color:var(--jse-muted);display:flex;gap:16px;font-family:var(--jse-mono)}
+
+@media (max-width:800px){
+    .jse-main{flex-direction:column}
+    .jse-pane + .jse-pane{border-left:none;border-top:1px solid var(--jse-border)}
+}
+/* ============ end JSON editor styles ============ */

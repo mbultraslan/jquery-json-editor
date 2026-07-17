@@ -1,0 +1,35 @@
+{
+  "name": "jquery-json-editor-viewer",
+  "version": "1.0.0",
+  "description": "Lightweight jQuery JSON editor/viewer plugin with synced raw + tree panes, inline editing, validation, and fully namespaced CSS.",
+  "main": "json_editor.js",
+  "style": "json_editor.css",
+  "files": [
+    "json_editor.js",
+    "json_editor.css",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "jquery",
+    "jquery-plugin",
+    "json",
+    "json-editor",
+    "json-viewer",
+    "tree-view",
+    "editor"
+  ],
+  "author": "Mehmet",
+  "license": "MIT",
+  "peerDependencies": {
+    "jquery": ">=1.9"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YOUR_USERNAME/jquery-json-editor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/YOUR_USERNAME/jquery-json-editor/issues"
+  },
+  "homepage": "https://github.com/YOUR_USERNAME/jquery-json-editor#readme"
+}
